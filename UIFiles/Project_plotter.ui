@@ -15,7 +15,7 @@
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QGridLayout" name="gridLayout">
-    <item row="0" column="2">
+    <item row="0" column="3">
      <widget class="QGroupBox" name="OutlierCheck">
       <property name="title">
        <string>Show Outliers</string>
@@ -107,6 +107,85 @@
      </widget>
     </item>
     <item row="0" column="1">
+     <widget class="QGroupBox" name="groupingBox">
+      <property name="title">
+       <string>Sort / Color</string>
+      </property>
+      <layout class="QGridLayout" name="gridLayout_3">
+       <item row="0" column="0">
+        <widget class="QLabel" name="label_4">
+         <property name="text">
+          <string>Color by</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="ExtendedComboBox" name="colorkey_box">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Sort the data by this column and give every value its own color</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="label_5">
+         <property name="text">
+          <string>Colormap</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="colormap_box">
+         <property name="minimumSize">
+          <size>
+           <width>160</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Colors used for the groups</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="2">
+        <widget class="QCheckBox" name="legend_check">
+         <property name="toolTip">
+          <string>Show the legend. Click an entry to hide or show that group</string>
+         </property>
+         <property name="text">
+          <string>Legend</string>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="2">
+        <widget class="QCheckBox" name="connect_check">
+         <property name="toolTip">
+          <string>Join the points of each group with a line, ordered by x</string>
+         </property>
+         <property name="text">
+          <string>Connect points</string>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="3">
+        <widget class="QCheckBox" name="stopped_check">
+         <property name="toolTip">
+          <string>Show stopped targets (grey)</string>
+         </property>
+         <property name="text">
+          <string>Show stopped</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item row="0" column="2">
      <spacer name="horizontalSpacer">
       <property name="orientation">
        <enum>Qt::Horizontal</enum>
@@ -126,7 +205,7 @@
       </property>
      </widget>
     </item>
-    <item row="1" column="0" colspan="3">
+    <item row="1" column="0" colspan="4">
      <widget class="QWidget" name="plot_widget" native="true"/>
     </item>
    </layout>
@@ -143,6 +222,13 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ExtendedComboBox</class>
+   <extends>QComboBox</extends>
+   <header>Library.FrontendLogic.SearchCombobox</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

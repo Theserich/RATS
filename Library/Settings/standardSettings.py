@@ -259,7 +259,12 @@ standard_proj_plot_Settings = {
     "Outliertest": False,
     "pval": 0.01,
     "lenwindow": 3,
-    "zfactor": 4
+    "zfactor": 4,
+    "colorkey": "",
+    "plotcolormap": "turbo",
+    "showlegend": True,
+    "showstopped": True,
+    "connectpoints": False
 }
 
 windowsettings = {

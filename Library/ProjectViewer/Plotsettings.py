@@ -48,15 +48,19 @@ class SettingsWindow(QMainWindow):
 		self.y_min_lim_fields = []
 		self.y_max_lim_fields = []
 		self.n = 0
+		# before add_row, which reads the fields and redraws the plot
+		self.set_xlimit_fields()
 		for i in range(len(self.plotSettings['ykeys'])):
 			self.add_row()
 		self.settings_widget.setLayout(self.grid_layout)
 		self.copySettings()
 		self.xlabeledit.setText(self.parent.xlabel)
-		self.xmin.setText(str(self.parent.xmin))
-		self.xmax.setText(str(self.parent.xmax))
 		for i, yBox in enumerate(self.yComboboxes):
 			self.ylabel_fields[i].setText(self.parent.ylabels[i])
+
+	def set_xlimit_fields(self):
+		self.xmin.setText(str(self.plotSettings['xmin']))
+		self.xmax.setText(str(self.plotSettings['xmax']))
 
 	def get_Combobox_indexes(self):
 		self.init_indexes = []
@@ -141,21 +145,13 @@ class SettingsWindow(QMainWindow):
 		self.parent.xkey = self.xCombobox.currentText()
 		self.parent.xlabel = self.xlabeledit.text()
 		try:
-			self.parent.xlimmin = float(self.xmin.text())
-		except:
-			self.parent.xlimmin = self.xmin.text()
-			if self.parent.xlimmin == 'auto':
-				pass
-			else:
-				self.parent.xlimmin = 'auto'
+			self.parent.xmin = float(self.xmin.text())
+		except ValueError:
+			self.parent.xmin = 'auto'
 		try:
-			self.parent.xlimmax = float(self.xmax.text())
-		except:
-			self.parent.xlimmax = self.xmax.text()
-			if self.parent.xlimmin == 'auto':
-				pass
-			else:
-				self.parent.xlimmax = 'auto'
+			self.parent.xmax = float(self.xmax.text())
+		except ValueError:
+			self.parent.xmax = 'auto'
 		self.parent.ykeys = []
 		self.parent.ylabels = []
 		self.parent.ymins = []
@@ -235,6 +231,8 @@ class SettingsWindow(QMainWindow):
 			self.plotSettings = read_settings('proj_plot_Settings')
 			self.copySettings()
 		self.get_Combobox_indexes()
+		# before the x box changes, which reads the fields and redraws the plot
+		self.set_xlimit_fields()
 		self.xindex = self.xCombobox.findText(self.plotSettings['xkey'])
 		self.xCombobox.setCurrentIndex(self.xindex)
 		for i in range(self.n):
@@ -251,8 +249,6 @@ class SettingsWindow(QMainWindow):
 		self.y_max_lim_fields = []
 		self.colorboxes = []
 		self.formboxes = []
-		self.xmin.setText(str(self.xmin))
-		self.xmax.setText(str(self.xmax))
 		for i in range(len(self.plotSettings['ykeys'])):
 			self.add_row()
 		for i, yBox in enumerate(self.yComboboxes):
