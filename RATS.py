@@ -24,6 +24,7 @@ from Library.logging_setup import setupRootLoggerandHandler
 
 faulthandler.enable()
 
+
 if __name__ == '__main__':
     try:
         root_logger, qt_handler, file_handler = setupRootLoggerandHandler()
